@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import month1 from "@/assets/aya-month-1.jpg"
 import month2 from "@/assets/aya-month-2.jpg"
 import month3 from "@/assets/aya-month-3.jpg"
+import month4 from "@/assets/aya-month-4.jpg"
 import { Balloons, Butterfly, FloralSpray, HeartRule, SectionTitle, garland } from "./Decor"
 
 // One entry per monthly photo. To add a month, put the photo in src/assets
@@ -15,6 +16,7 @@ const MONTHS: { month: number; src: string; position: string }[] = [
   { month: 1, src: month1, position: "45% 32%" },
   { month: 2, src: month2, position: "42% 22%" },
   { month: 3, src: month3, position: "57% 45%" },
+  { month: 4, src: month4, position: "50% 36%" },
 ]
 
 const CLUSTER = garland([[30, 60], [60, 40], [20, 100], [70, 84], [96, 56], [44, 130]], 41, 0.9)
