@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
-import { ATTIRE, EVENT, GIFTS, PAYMENTS, type GiftIcon as GiftIconKind } from "@/config"
+import { ATTIRE, EVENT, GIFTS, PAYMENTS } from "@/config"
 import { COPY, fill } from "@/lib/copy"
 import { cn } from "@/lib/utils"
 import attireGuests from "@/assets/attire-guests.jpg"
@@ -185,55 +185,3 @@ export function Details() {
   )
 }
 
-/** Little drawings for the gift guide, in the site's colours. */
-function GiftIcon({ kind, className }: { kind: GiftIconKind; className?: string }) {
-  return (
-    <span
-      className={cn("grid h-14 w-14 shrink-0 place-items-center rounded-full bg-highlight/70 ring-1 ring-gold/50", className)}
-      aria-hidden
-    >
-      <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" strokeLinejoin="round" strokeLinecap="round">
-        {kind === "lotion" && (
-          <g strokeWidth="1.4" style={{ stroke: "rgb(var(--c-brand))" }}>
-            <path d="M17 5h7M21 5v5M16 10h9v4H16z" />
-            <rect x="12" y="14" width="17" height="22" rx="5" style={{ fill: "rgb(var(--c-soft))" }} />
-            <path d="M16 23h9" />
-            <circle cx="20.5" cy="28.5" r="2" style={{ fill: "rgb(var(--c-bloom))" }} />
-          </g>
-        )}
-        {kind === "bottle" && (
-          <g strokeWidth="1.4" style={{ stroke: "rgb(var(--c-brand))" }}>
-            <path d="M17 9c0-3 1.5-5 3.5-5S24 6 24 9" style={{ fill: "rgb(var(--c-highlight))" }} />
-            <rect x="14.5" y="9" width="12" height="4" rx="1.5" style={{ fill: "rgb(var(--c-gold) / 0.5)" }} />
-            <rect x="15" y="13" width="11" height="23" rx="4" style={{ fill: "rgb(var(--c-soft))" }} />
-            <path d="M15 21h4M15 25h4M15 29h4" />
-          </g>
-        )}
-        {kind === "diaper" && (
-          <g strokeWidth="1.4" style={{ stroke: "rgb(var(--c-brand))" }}>
-            <path d="M5 12h30v5c0 9-6 15-15 15S5 26 5 17z" style={{ fill: "rgb(var(--c-soft))" }} />
-            <path d="M5 12h30v4H5z" style={{ fill: "rgb(var(--c-bloom) / 0.6)" }} />
-            <path d="M13 22c2 3 4 4 7 4s5-1 7-4" />
-          </g>
-        )}
-        {kind === "clothes" && (
-          <g strokeWidth="1.4" style={{ stroke: "rgb(var(--c-brand))" }}>
-            <path
-              d="M14 7c1.5 2 3.6 3 6 3s4.5-1 6-3l7 5-3 5-3-2v16c0 1-1 2-2 2h-2.5l-2.5-3-2.5 3H15c-1 0-2-1-2-2V15l-3 2-3-5z"
-              style={{ fill: "rgb(var(--c-soft))" }}
-            />
-            <path d="M17.5 17.5s-1.7-1-1.7-2.3c0-.7.5-1.1 1-1.1.3 0 .6.2.7.4.1-.2.4-.4.7-.4.5 0 1 .4 1 1.1 0 1.3-1.7 2.3-1.7 2.3z" style={{ fill: "rgb(var(--c-bloom))" }} />
-          </g>
-        )}
-        {kind === "money" && (
-          <g strokeWidth="1.4" style={{ stroke: "rgb(var(--c-brand))" }}>
-            <rect x="6" y="12" width="26" height="15" rx="2" transform="rotate(-8 19 19.5)" style={{ fill: "rgb(var(--c-highlight))" }} />
-            <rect x="8" y="15" width="26" height="15" rx="2" style={{ fill: "rgb(var(--c-soft))" }} />
-            <circle cx="21" cy="22.5" r="3.5" style={{ fill: "rgb(var(--c-gold) / 0.55)" }} />
-            <path d="M11 22.5h2M29 22.5h2" />
-          </g>
-        )}
-      </svg>
-    </span>
-  )
-}
