@@ -103,10 +103,10 @@ export function Details() {
         </div>
 
         {/* Gift guide */}
-        <div className="paper mx-auto mt-10 max-w-5xl px-5 py-10 text-center sm:px-8">
-          <h3 className="script foil text-6xl sm:text-7xl">{fill(COPY.giftTitle)}</h3>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/90 sm:text-xl">{fill(COPY.giftIntro)}</p>
-          <ul className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 text-left sm:grid-cols-2 md:grid-cols-6">
+        <div className="paper mx-auto mt-8 max-w-5xl px-3 py-7 text-center sm:mt-10 sm:px-8 sm:py-10">
+          <h3 className="script foil text-5xl sm:text-7xl">{fill(COPY.giftTitle)}</h3>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink/90 sm:mt-5 sm:text-xl">{fill(COPY.giftIntro)}</p>
+          <ul className="mx-auto mt-5 grid max-w-4xl grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 md:grid-cols-6">
             {GIFTS.map((g, i) => {
               const picture = g.picture && GIFT_PICTURES[g.picture]
               const loneRowStart = i === 3 ? "md:col-start-2" : i === 4 ? "md:col-start-4" : ""
@@ -115,10 +115,11 @@ export function Details() {
                   key={g.name}
                   className={cn(
                     "flex min-w-0 flex-col border border-ink bg-transparent md:col-span-2",
+                    i === 4 && "col-span-2 md:col-span-2",
                     loneRowStart,
                   )}
                 >
-                  <div className="min-h-16 px-4 pb-2 pt-4 font-mono text-sm font-semibold uppercase leading-snug tracking-wide text-ink">
+                  <div className="min-h-0 px-2 pb-1 pt-2 font-mono text-[10px] font-semibold uppercase leading-snug tracking-wide text-ink sm:min-h-16 sm:px-4 sm:pb-2 sm:pt-4 sm:text-sm">
                     ({String(i + 1).padStart(2, "0")}) {g.name}
                     {g.note && <span className="ml-1 italic">({fill(g.note)})</span>}
                   </div>
@@ -126,19 +127,19 @@ export function Details() {
                     <button
                       type="button"
                       onClick={() => setZoom({ key: g.name, title: g.name, note: "", colors: [], image: picture, alt: g.name })}
-                      className="group block w-full overflow-hidden px-3 pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      className="group block w-full overflow-hidden px-2 pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 sm:pb-4"
                       aria-label={`${g.name}: view larger`}
                     >
                       <img
                         src={picture}
                         alt={g.name}
                         loading="lazy"
-                        className="aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="aspect-[5/4] max-h-32 w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] sm:aspect-[4/3] sm:max-h-none"
                       />
                     </button>
                   ) : (
-                    <div className="px-3 pb-3">
-                      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-3">
+                    <div className="px-2 pb-2 sm:px-3 sm:pb-3">
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
                         {PAYMENTS.map((pay) => {
                           const qr = QR_PICTURES[pay.qr]
                           return (
@@ -146,7 +147,7 @@ export function Details() {
                               <button
                                 type="button"
                                 onClick={() => setZoom({ key: pay.qr, title: pay.bank, note: "", colors: [], image: qr, alt: `${pay.bank} QR code` })}
-                                className="block w-full bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                className="block w-full bg-white p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-1"
                                 aria-label={`${pay.bank} QR code: view larger`}
                               >
                                 <img src={qr} alt={`${pay.bank} QR code`} loading="lazy" className="aspect-square w-full object-contain" />
@@ -171,7 +172,7 @@ export function Details() {
               )
             })}
           </ul>
-          <p className="mx-auto mt-10 max-w-3xl text-lg leading-relaxed text-ink/90 sm:text-xl">{fill(COPY.giftOutro)}</p>
+          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-ink/90 sm:mt-10 sm:text-xl">{fill(COPY.giftOutro)}</p>
         </div>
       </div>
 
