@@ -165,10 +165,10 @@ export const GIFTS: {
   picture?: "eq-diapers" | "cetaphil" | "clothes" | "s26"
   hint?: string // small line under the picture, e.g. "Tap to see the QR codes"
 }[] = [
-  { icon: "diaper", name: "EQ Dry diapers", note: "small – medium", picture: "eq-diapers" },
+  { icon: "diaper", name: "EQ Dry diapers", note: "medium", picture: "eq-diapers" },
   { icon: "lotion", name: "Cetaphil Baby products", picture: "cetaphil" },
   { icon: "clothes", name: "Baby clothes", note: "6 months and up", picture: "clothes" },
-  { icon: "bottle", name: "S-26 follow-on formula", note: "6–12 months", picture: "s26" },
+  { icon: "bottle", name: "S-26 follow-on formula", note: "0–6 months", picture: "s26" },
   {
     icon: "money",
     name: "Monetary gift",
