@@ -15,37 +15,24 @@ const n = (name: string) => {
   return 12 * (Number(m[3]) + 1) + base + (m[2] ? 1 : 0)
 }
 
-// [note, beats]: the familiar tune in C, with a one-beat pickup.
+// An original fairytale melody in C major: delicate, twinkling and unhurried.
 const MELODY: [string, number][] = [
-  ["E5", 0.5], ["E5", 0.5],
-  ["G5", 1.5], ["E5", 0.5], ["E5", 1],
-  ["G5", 2], ["E5", 0.5], ["G5", 0.5],
-  ["C6", 1], ["B5", 1.5], ["A5", 0.5],
-  ["A5", 1], ["G5", 1], ["D5", 0.5], ["E5", 0.5],
-  ["F5", 1], ["D5", 1], ["D5", 0.5], ["E5", 0.5],
-  ["F5", 2], ["D5", 0.5], ["F5", 0.5],
-  ["B5", 0.5], ["A5", 0.5], ["G5", 1], ["B5", 1],
-  ["C6", 2], ["C5", 0.5], ["C5", 0.5],
-  ["C6", 2], ["A5", 0.5], ["F5", 0.5],
-  ["G5", 2], ["E5", 0.5], ["C5", 0.5],
-  ["F5", 1], ["G5", 1], ["A5", 1],
-  ["G5", 2], ["C5", 0.5], ["C5", 0.5],
-  ["C6", 2], ["A5", 0.5], ["F5", 0.5],
-  ["G5", 2], ["E5", 0.5], ["C5", 0.5],
-  ["F5", 1], ["E5", 1], ["D5", 1],
-  ["C5", 2], // + the pickup of the next time round
+  ["G5", 2], ["C6", 2], ["E6", 2], ["D6", 2],
+  ["C6", 2], ["G5", 2], ["A5", 2], ["C6", 2],
+  ["E6", 2], ["G6", 2], ["E6", 2], ["D6", 2],
+  ["C6", 2], ["A5", 2], ["G5", 2], ["E5", 2],
+  ["F5", 2], ["A5", 2], ["C6", 2], ["A5", 2],
+  ["G5", 2], ["E5", 2], ["D5", 2], ["C5", 2],
 ]
 
-// One chord per bar (after the pickup): root, then two soft waltz notes.
+// Gentle waltz-like arpeggios underneath the melody.
 const BARS: [string, string, string][] = [
-  ["C3", "G3", "E4"], ["C3", "G3", "E4"], ["F2", "C4", "A3"], ["G2", "D4", "B3"],
-  ["G2", "F3", "B3"], ["G2", "F3", "B3"], ["G2", "F3", "D4"], ["C3", "G3", "E4"],
-  ["F2", "C4", "A3"], ["C3", "G3", "E4"], ["F2", "C4", "A3"], ["C3", "G3", "E4"],
-  ["F2", "C4", "A3"], ["C3", "G3", "E4"], ["G2", "F3", "B3"], ["C3", "G3", "E4"],
+  ["C3", "G3", "E4"], ["G2", "D4", "B3"], ["A2", "E4", "C4"], ["F2", "C4", "A3"],
+  ["C3", "G3", "E4"], ["G2", "D4", "B3"], ["F2", "C4", "A3"], ["G2", "D4", "B3"],
+  ["F2", "C4", "A3"], ["C3", "G3", "E4"], ["G2", "D4", "B3"], ["C3", "G3", "E4"],
+  ["A2", "E4", "C4"], ["F2", "C4", "A3"], ["G2", "D4", "B3"], ["C3", "G3", "E4"],
 ]
-// 48 beats: the last bar is finished by the next pass's pickup.
 const LOOP_BEATS = MELODY.reduce((t, [, b]) => t + b, 0)
-
 type Note = { at: number; midi: number; level: number; bell: boolean }
 
 /** Every note of one pass, timed in beats from the start of the pass. */
@@ -69,7 +56,7 @@ const SCORE = score()
 /** A plucked music-box tine: a bright attack that rings away. */
 function pluck(ctx: BaseAudioContext, out: AudioNode, when: number, midi: number, level: number, bell: boolean) {
   const f = 440 * 2 ** ((midi - 69) / 12)
-  const ring = bell ? 1.8 : 1.4
+  const ring = bell ? 2.4 : 1.8
   const env = ctx.createGain()
   env.gain.setValueAtTime(0, when)
   env.gain.linearRampToValueAtTime(level, when + 0.005)
@@ -77,8 +64,8 @@ function pluck(ctx: BaseAudioContext, out: AudioNode, when: number, midi: number
   env.connect(out)
   // fundamental, a soft octave and a faint metallic partial
   const partials: [number, number, OscillatorType][] = bell
-    ? [[1, 1, "sine"], [2, 0.22, "sine"], [5.4, 0.05, "sine"]]
-    : [[1, 1, "sine"], [2, 0.12, "triangle"]]
+    ? [[1, 1, "sine"], [2, 0.28, "sine"], [3, 0.09, "sine"], [5.4, 0.035, "sine"]]
+    : [[1, 1, "sine"], [2, 0.1, "triangle"]]
   for (const [mult, gain, type] of partials) {
     const osc = ctx.createOscillator()
     osc.type = type
@@ -107,7 +94,7 @@ function room(ctx: BaseAudioContext) {
 /** Wires the music box into a context; returns where notes should go. */
 export function musicBoxOutput(ctx: BaseAudioContext) {
   const master = ctx.createGain()
-  master.gain.value = 0.32
+  master.gain.value = 0.26
   master.connect(ctx.destination)
   const dry = ctx.createGain()
   dry.gain.value = 0.8
@@ -196,7 +183,7 @@ class MusicBox {
     const now = this.ctx.currentTime
     this.master!.gain.cancelScheduledValues(now)
     this.master!.gain.setValueAtTime(0.0001, now)
-    this.master!.gain.exponentialRampToValueAtTime(0.32, now + 1.2)
+    this.master!.gain.exponentialRampToValueAtTime(0.26, now + 1.2)
     this.playing = true
     this.remember(true)
     this.tick()
