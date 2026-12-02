@@ -4,12 +4,12 @@ export const EVENT = {
   // Short slug: used for browser storage keys and calendar file names.
   id: "aya-christening-2026",
   // Name of the person (or couple) being celebrated, shown in script.
-  honoree: "Moriah Avrielle",
+  honoree: "Moriah Noelle",
   // Used inside sentences: "Leave a wish for {name}".
   honoreeShort: "Aya",
   // Local start time at the venue WITH its UTC offset, so it is right
   // however the visitor's clock is set.
-  start: new Date("2026-12-19T10:00:00+08:00"),
+  start: new Date("2026-12-19T14:00:00+08:00"),
   timeZone: "Asia/Manila", // IANA name, used for labels and calendar invites
   timeZoneLabel: "Philippine time",
   durationHours: 4,
