@@ -103,94 +103,75 @@ export function Details() {
         </div>
 
         {/* Gift guide */}
-        <div className="paper mx-auto mt-10 max-w-4xl border border-brand/25 px-5 py-10 text-center shadow-[0_30px_60px_-40px_rgb(var(--c-ink)/0.6)] sm:px-10">
-          <h3 className="script foil text-5xl sm:text-6xl">{fill(COPY.giftTitle)}</h3>
-          <p className="mx-auto mt-4 max-w-xl text-lg italic leading-relaxed text-ink/90">{fill(COPY.giftIntro)}</p>
-          <ul className="mx-auto mt-8 grid max-w-3xl gap-5 text-left sm:grid-cols-2">
+        <div className="paper mx-auto mt-10 max-w-5xl px-5 py-10 text-center sm:px-8">
+          <h3 className="script foil text-6xl sm:text-7xl">{fill(COPY.giftTitle)}</h3>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/90 sm:text-xl">{fill(COPY.giftIntro)}</p>
+          <ul className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 text-left sm:grid-cols-2 md:grid-cols-6">
             {GIFTS.map((g, i) => {
               const picture = g.picture && GIFT_PICTURES[g.picture]
-              // an odd one out at the end sits centred on its own row
-              const lone = i === GIFTS.length - 1 && GIFTS.length % 2 === 1
+              const loneRowStart = i === 3 ? "md:col-start-2" : i === 4 ? "md:col-start-4" : ""
               return (
                 <li
                   key={g.name}
                   className={cn(
-                    "flex flex-col overflow-hidden rounded-2xl bg-white/80 ring-1 ring-gold/40",
-                    lone && "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.625rem)]",
+                    "flex min-w-0 flex-col border border-ink bg-transparent md:col-span-2",
+                    loneRowStart,
                   )}
                 >
+                  <div className="min-h-16 px-4 pb-2 pt-4 font-mono text-sm font-semibold uppercase leading-snug tracking-wide text-ink">
+                    ({String(i + 1).padStart(2, "0")}) {g.name}
+                    {g.note && <span className="ml-1 italic">({fill(g.note)})</span>}
+                  </div>
                   {picture ? (
                     <button
                       type="button"
                       onClick={() => setZoom({ key: g.name, title: g.name, note: "", colors: [], image: picture, alt: g.name })}
-                      className="group block overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      className="group block w-full overflow-hidden px-3 pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       aria-label={`${g.name}: view larger`}
                     >
                       <img
                         src={picture}
                         alt={g.name}
                         loading="lazy"
-                        className="aspect-[3/2] w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                      {g.hint && (
-                        <span className="block bg-highlight/60 py-1.5 text-center text-sm italic text-brand">{g.hint}</span>
-                      )}
                     </button>
                   ) : (
-                    <a
-                      href={g.icon === "money" ? "#gift-qr" : undefined}
-                      className="grid aspect-[3/2] place-items-center gap-2 bg-highlight/40 content-center"
-                    >
-                      <GiftIcon kind={g.icon} className="h-24 w-24 [&>svg]:h-14 [&>svg]:w-14" />
-                      {g.hint && <span className="text-sm italic text-brand">{g.hint} ↓</span>}
-                    </a>
+                    <div className="px-3 pb-3">
+                      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-3">
+                        {PAYMENTS.map((pay) => {
+                          const qr = QR_PICTURES[pay.qr]
+                          return (
+                            <div key={pay.qr} className="flex min-w-0 flex-col items-center">
+                              <button
+                                type="button"
+                                onClick={() => setZoom({ key: pay.qr, title: pay.bank, note: "", colors: [], image: qr, alt: `${pay.bank} QR code` })}
+                                className="block w-full bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                aria-label={`${pay.bank} QR code: view larger`}
+                              >
+                                <img src={qr} alt={`${pay.bank} QR code`} loading="lazy" className="aspect-square w-full object-contain" />
+                              </button>
+                              <span className="mt-1 text-center text-[10px] font-semibold leading-tight text-ink">{pay.bank}</span>
+                              <span className="text-center text-[9px] leading-tight text-ink/70">{pay.detail}</span>
+                              <a
+                                href={qr}
+                                download={`${EVENT.id}-${pay.qr}-qr.jpg`}
+                                className="mt-1 text-center text-[9px] uppercase tracking-wide text-brand underline underline-offset-2 hover:text-ink"
+                              >
+                                Save QR
+                              </a>
+                            </div>
+                          )
+                        })}
+                      </div>
+                      <p className="mt-2 text-center text-[10px] italic text-ink/70">Transfer fees may apply.</p>
+                    </div>
                   )}
-                  <div className="flex items-center gap-3 border-t border-gold/25 px-4 py-3">
-                    <GiftIcon kind={g.icon} className="h-11 w-11 [&>svg]:h-7 [&>svg]:w-7" />
-                    <span>
-                      <span className="block text-lg leading-tight text-ink">{g.name}</span>
-                      {g.note && <span className="block text-sm italic text-brand">({fill(g.note)})</span>}
-                    </span>
-                  </div>
                 </li>
               )
             })}
           </ul>
-          <div id="gift-qr" className="mx-auto mt-10 max-w-3xl scroll-mt-24 border-t border-gold/30 pt-8">
-            <p className="eyebrow">Monetary gift</p>
-            <p className="mt-2 italic text-ink/80">Scan with your banking app, or save a code and open it there.</p>
-            <ul className="mt-6 grid grid-cols-1 gap-5 min-[480px]:grid-cols-3">
-              {PAYMENTS.map((pay) => {
-                const qr = QR_PICTURES[pay.qr]
-                return (
-                  <li key={pay.qr} className="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gold/40">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setZoom({ key: pay.qr, title: pay.bank, note: "", colors: [], image: qr, alt: `${pay.bank} QR code` })
-                      }
-                      className="block bg-white p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                      aria-label={`${pay.bank} QR code: view larger`}
-                    >
-                      <img src={qr} alt={`${pay.bank} QR code`} loading="lazy" className="mx-auto aspect-[4/5] w-full max-w-[240px] object-contain" />
-                    </button>
-                    <div className="border-t border-gold/25 px-3 py-3">
-                      <span className="block text-lg leading-tight text-ink">{pay.bank}</span>
-                      <span className="block text-sm text-brand">{pay.detail}</span>
-                    </div>
-                    <a
-                      href={qr}
-                      download={`${EVENT.id}-${pay.qr}-qr.jpg`}
-                      className="mt-auto border-t border-gold/25 py-2.5 text-xs uppercase tracking-[0.18em] text-brand hover:bg-highlight/50 hover:text-ink"
-                    >
-                      Save QR code
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-          <p className="mx-auto mt-9 max-w-xl text-lg leading-relaxed text-ink/90">{fill(COPY.giftOutro)}</p>
+          <p className="mx-auto mt-10 max-w-3xl text-lg leading-relaxed text-ink/90 sm:text-xl">{fill(COPY.giftOutro)}</p>
         </div>
       </div>
 
